@@ -82,12 +82,19 @@ running scene measures under 12 frames a second. `/text/` then says why and link
 remembered for the tab's session, which skips the software and frame-rate checks). Reduced motion is not a reason.
 The source tree has no `/text/`: preview the text version, `?plain` and the fallback on an export.
 
+**Boards come from the source.** The export reads the project floors from `identity.js` (`IDS`, and the `FLOORS` rows
+with a `board` number) instead of a fixed list, so the same tool exports a source with four boards (billboard-poc
+`main`) or five (`floor/foreman`, FL 12). Each id in `IDS` makes `demos/<id>.js` required in the export. `FLOORS` must
+read PH, then one board floor per `IDS` entry (boards 0, 1, ... in order, two-digit codes descending), then 07, M, L;
+any other shape fails the export. To run the real-source tests against a floor branch's worktree instead of the
+default source: `TOWER_SRC=<worktree> python3 -m unittest tools/test_export_tower.py`.
+
 **Dev panel.** The tear controls (`<details id="ctl">`, `?ctl` in the source tree) are removed from `index.html` on export.
 `apple-touch-icon.png` at the root is optional: copied when the source tree has it (it must be a PNG), and from
 then on required in that export; absent, the export does not fail.
 
 **Case files.** Each board's door appears only when `work/<slug>/case.html` exists in the source tree
-(slugs: `floor-tool`, `novacrm`, `prepost`, `riphere-llc`). The export then builds `site/work/<slug>/index.html`,
+(slugs: `floor-tool`, `novacrm`, `prepost`, `foreman`, `riphere-llc`). The export then builds `site/work/<slug>/index.html`,
 computes the door's read time from the word count (238 wpm), adds the URL to the sitemap, and fills
 `window.CASES` in `index.html`. Without a case file a board has no door and its demo pane is not a link.
 Format: `work/README.md` in the source tree.

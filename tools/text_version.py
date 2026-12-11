@@ -26,7 +26,10 @@ from urllib.parse import quote
 from tower_strip import strip_html
 
 TEXT_PATH = "text/index.html"
-FLOOR_ORDER = ["PH", "36", "26", "18", "08", "07", "M", "L"]
+# FLOORS shape: PH on top, then the project floors (the rows with a board number, one per IDS entry, in board
+# order and descending two-digit codes), then these fixed floors. The project floors are read from the source,
+# so a branch that adds or drops a board exports without a tool change.
+FLOOR_HEAD, FLOOR_TAIL = ["PH"], ["07", "M", "L"]
 WHY_KEYS = {"soft-gl", "in-app", "slow", "no-webgl", "scene", "asked"}
 
 esc = lambda v: htmllib.escape(str(v), quote=True)  # noqa: E731
@@ -82,11 +85,16 @@ def load_meta(src: Path, ids: list[str]) -> dict:
     return meta
 
 
+def parse_ids(t: str) -> list[str] | None:
+    """identity.js IDS (the boards' demo ids, top down), or None if it is not there."""
+    m = re.search(r"const IDS = \[([^\]]*)\];", t)
+    return [js_unquote(x) for x in re.findall(_JS_STR, m.group(1))] if m else None
+
+
 def read_identity(src: Path) -> dict:
     t = (src / "identity.js").read_text("utf-8")
-    m = re.search(r"const IDS = \[([^\]]*)\];", t)
-    need(m, "identity.js: IDS not found")
-    ids = [js_unquote(x) for x in re.findall(_JS_STR, m.group(1))]
+    ids = parse_ids(t)
+    need(ids, "identity.js: IDS not found")
     m = re.search(r"const MAIL = " + _JS_STR + ";", t)
     need(m, "identity.js: MAIL not found")
     mail = js_unquote(m.group(1))
@@ -102,7 +110,15 @@ def read_identity(src: Path) -> dict:
         if b:
             f["board"] = int(b.group(1))
         floors.append(f)
-    need([f.get("code") for f in floors] == FLOOR_ORDER, f"identity.js: FLOORS codes changed ({[f.get('code') for f in floors]}); update tools/text_version.py")
+    codes = [f.get("code") for f in floors]
+    projects = floors[len(FLOOR_HEAD):len(floors) - len(FLOOR_TAIL)]
+    pcodes = [f.get("code") for f in projects]
+    need(codes[:len(FLOOR_HEAD)] == FLOOR_HEAD and codes[len(floors) - len(FLOOR_TAIL):] == FLOOR_TAIL
+         and all(c and re.fullmatch(r"\d\d", c) for c in pcodes) and pcodes == sorted(set(pcodes), reverse=True)
+         and [f.get("board") for f in projects] == list(range(len(projects))) and len(projects) == len(ids)
+         and not any("board" in f for f in floors[:len(FLOOR_HEAD)] + floors[len(floors) - len(FLOOR_TAIL):]),
+         f"identity.js: FLOORS codes changed ({codes}); expected {FLOOR_HEAD} + one board floor per IDS entry"
+         f" ({len(ids)}, boards 0.., codes descending) + {FLOOR_TAIL}; update tools/text_version.py")
     m = re.search(r"const LANES = \[(.*?)\n  \];", t, re.S)
     need(m, "identity.js: LANES not found")
     lanes = []
@@ -238,7 +254,8 @@ def render_body(mode: str, ident: dict, host: dict, meta: dict, cases: dict[str,
         out.append(f'<p class="tv-note" id="tv-note"><span id="tv-why">{esc(copy["intro"])}</span> <a id="tv-3d" href="/">{esc(copy["to3d"])}</a></p>')
     else:
         out.append(f'<p class="tv-note">{esc(copy["nojs"])} <a href="/text/">{esc(copy["intro_link"]) if copy.get("intro_link") else "Text version"}</a></p>')
-    toc = [("PH", "About")] + [(floors[c]["code"], floors[c]["label"]) for c in ("36", "26", "18", "08", "07")] + [("L", "Contact")]
+    boards = sorted((f for f in ident["floors"] if "board" in f), key=lambda f: f["board"])  # the project floors, top down
+    toc = [("PH", "About")] + [(f["code"], f["label"]) for f in boards] + [("07", floors["07"]["label"]), ("L", "Contact")]
     out.append('<nav aria-label="On this page"><ul class="tv-toc">' + "".join(
         f'<li><a href="#{anchor(c)}">{esc(lbl)}</a></li>' for c, lbl in toc) + '</ul></nav>')
     out.append('</header>')
@@ -251,7 +268,7 @@ def render_body(mode: str, ident: dict, host: dict, meta: dict, cases: dict[str,
     out.append('<h3 class="tv-lbl">The desk</h3><dl>' + "".join(
         f'<dt>{esc(h.capitalize())}</dt><dd>{esc(b)}<span class="tv-src">{esc(s)}</span></dd>' for h, b, s in host["sheets"]) + '</dl></section>')
 
-    # the four project floors, top down
+    # the project floors, top down (identity.js IDS order = FLOORS board numbers)
     by_board = {f["board"]: f for f in ident["floors"] if "board" in f}
     for i, mid in enumerate(ident["ids"]):
         f, m = by_board[i], meta[mid]
@@ -282,8 +299,8 @@ def render_body(mode: str, ident: dict, host: dict, meta: dict, cases: dict[str,
             f'<h2 id="{anchor("L")}-h">{esc(ident["founder"]["name"])}</h2>', f'<ul>{lanes}</ul>',
             f'<p><a href="mailto:{esc(mail)}">{esc(mail)}</a> · <a href="/{esc(resume["href"])}">{esc(resume["label"])} ({esc(resume["tag"])})</a></p>',
             '</section>']
-    out.append('<p class="tv-end">riphere.com · <a href="/work/floor-tool/">Floor tool</a> · <a href="/work/novacrm/">NovaCRM</a> · '
-               '<a href="/work/prepost/">PrePost</a> · <a href="/work/riphere-llc/">Riphere LLC</a></p>')
+    out.append('<p class="tv-end">riphere.com · ' + " · ".join(
+        f'<a href="/work/{esc(meta[mid]["slug"])}/">{esc(f["label"])}</a>' for f, mid in zip(boards, ident["ids"])) + '</p>')
     out.append('</main>')
     return "\n".join(out)
 

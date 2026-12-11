@@ -1,9 +1,11 @@
 """Regression tests for tools/export_tower.py and tools/tower_strip.py (stdlib unittest).
 
     python3 -m unittest tools/test_export_tower.py      # from the repo root
+    TOWER_SRC=/path/to/source python3 -m unittest tools/test_export_tower.py   # real-source tests against another tree
 """
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -18,6 +20,8 @@ import text_version as T  # noqa: E402
 from tower_strip import is_glsl, strip_css, strip_glsl_segments, strip_html, strip_js  # noqa: E402
 
 NODE = shutil.which("node")
+# The private source tree the real-source tests read (a floor branch's worktree, before it merges into the default).
+SRC = Path(os.environ.get("TOWER_SRC") or E.DEFAULT_SRC)
 HOST = "bender" + "man"  # split, like the export script, so this repo does not carry the name in one piece
 
 
@@ -163,9 +167,9 @@ class StripGLSL(unittest.TestCase):  # shader comments inside template literals
         self.check("const F = `void main(){ ${ok ? `vec3 c; // in` : ''} // out\n}`;\n",
                    "const F = `void main(){ ${ok ? `vec3 c; // in` : ''}\n}`;\n")
 
-    @unittest.skipUnless((E.DEFAULT_SRC / "scene3d.js").is_file(), "private source tree not on this machine")
+    @unittest.skipUnless((SRC / "scene3d.js").is_file(), "private source tree not on this machine")
     def test_real_scene_has_no_shader_comments_left(self):
-        got = strip_js((E.DEFAULT_SRC / "scene3d.js").read_text("utf-8"))
+        got = strip_js((SRC / "scene3d.js").read_text("utf-8"))
         self.assertTrue(js_ok(got, module=True))
         for t in re.findall(r"`[^`]*`", got):
             if is_glsl(t):
@@ -331,24 +335,78 @@ class TextVersion(unittest.TestCase):  # 11-25: /text/ and the no-JS home page
         finally:
             shutil.rmtree(td)
 
-    @unittest.skipUnless(NODE and (E.DEFAULT_SRC / "text.json").is_file(), "private source tree or node not on this machine")
+    @unittest.skipUnless(NODE and (SRC / "text.json").is_file(), "private source tree or node not on this machine")
     def test_real_source_builds(self):
         st = Path(tempfile.mkdtemp())
         try:
             (st / "index.html").write_text('<p>x</p><noscript id="nojs"><p>old</p></noscript>')
-            built, probs = T.build_text(E.DEFAULT_SRC, st, {"floor-tool": 5, "novacrm": 3, "prepost": 5, "riphere-llc": 5}, E.SITE_URL)
+            built, probs = T.build_text(SRC, st, {"floor-tool": 5, "novacrm": 3, "prepost": 5, "foreman": 5, "riphere-llc": 5}, E.SITE_URL)
             self.assertTrue(built, probs)
             self.assertEqual(probs, [])
             page, index = (st / "text" / "index.html").read_text(), (st / "index.html").read_text()
-            for slug in E.CASE_SLUGS:
+            ids = T.read_identity(SRC)["ids"]
+            slugs = [m["slug"] for m in T.load_meta(SRC, ids).values()]  # the source's boards (main: 4, floor/foreman: 5)
+            self.assertTrue(set(slugs) <= set(E.CASE_SLUGS), slugs)
+            for slug in slugs:
                 self.assertIn(f'href="/work/{slug}/"', page)
                 self.assertIn(f'href="/work/{slug}/"', index)
             self.assertIn('<link rel="canonical" href="https://www.riphere.com/text/">', page)
             self.assertEqual(page.count("<h1>"), 1)
             self.assertNotIn("<p>old</p>", index)
-            self.assertEqual(index.count('<span class="tag">verified</span>'), 4)
+            tag = '<span class="tag">verified</span>'
+            self.assertEqual(index.count(tag), sum(T.read_case(SRC, s)["receipt"].count(tag) for s in slugs))
+            self.assertEqual(E.board_demos(SRC), [f"demos/{i}.js" for i in ids])
         finally:
             shutil.rmtree(st)
+
+
+class FloorsShape(unittest.TestCase):  # 12-11: project floors come from identity.js, not a hardcoded list
+    BOARDS4 = [("36", "floortool"), ("26", "novacrm"), ("18", "prepost"), ("08", "riphere")]
+    BOARDS5 = BOARDS4[:3] + [("12", "foreman")] + BOARDS4[3:]
+
+    def identity(self, boards, ids=None, extra=""):
+        ids = [i for _, i in boards] if ids is None else ids
+        rows = ["    { code: 'PH', label: 'About', kind: 'about' },"]
+        rows += [f"    {{ code: '{c}', label: '{i}', tag: 't', kind: 'case', board: {n} }}," for n, (c, i) in enumerate(boards)]
+        rows += ["    { code: '07', label: 'Consulting', tag: 't', kind: 'consulting'" + extra + " },",
+                 "    { code: 'M', label: 'Resume', tag: 'PDF', kind: 'resume', href: 'assets/resume.pdf' },",
+                 "    { code: 'L', label: 'Contact', kind: 'contact' },"]
+        td = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, td)
+        (td / "identity.js").write_text(
+            "  const IDS = [" + ", ".join(f"'{i}'" for i in ids) + "]; // board order\n"
+            "  const MAIL = 'ben@riphere.com';\n  const FOUNDER = { q: 'q', name: 'n' };\n"
+            "  const FLOORS = [\n" + "\n".join(rows) + "\n  ];\n"
+            "  const LANES = [\n    { k: 'a', parts: [['x', 'assets/resume.pdf']] },\n    { k: 'b', parts: [['y', mailto(1)]] },\n  ];\n")
+        return td
+
+    def test_four_and_five_boards_both_read(self):
+        for boards in (self.BOARDS4, self.BOARDS5):
+            td = self.identity(boards)
+            ident = T.read_identity(td)
+            self.assertEqual(ident["ids"], [i for _, i in boards])
+            self.assertEqual([f["code"] for f in ident["floors"] if "board" in f], [c for c, _ in boards])
+            self.assertEqual(E.board_demos(td), [f"demos/{i}.js" for _, i in boards])
+
+    def test_bad_shapes_fail_closed(self):
+        bad = [self.identity(self.BOARDS5, ids=[i for _, i in self.BOARDS4]),       # a board floor without an IDS entry
+               self.identity(self.BOARDS4[:2] + self.BOARDS4[3:] + self.BOARDS4[2:3]),  # codes out of order
+               self.identity(self.BOARDS4, extra=", board: 4")]                    # a board on a fixed floor
+        for td in bad:
+            with self.assertRaises(T.TextProblem):
+                T.read_identity(td)
+
+    def test_render_follows_the_boards(self):
+        td = self.identity(self.BOARDS5)
+        ident = T.read_identity(td)
+        meta = {i: {"slug": i + "-s", "prov": "p", "call": "c", "for": "f", "what": "w", "receipt": {}} for i in ident["ids"]}
+        cases = {i + "-s": {"dek": "d", "problem": "", "work": "", "receipt": ""} for i in ident["ids"]}
+        host = {"name": "n", "role": "r", "cred": "c", "sheets": [], "f7co": "", "f7ml": ""}
+        copy = {"through": "t", "intro": "i", "to3d": "3", "nojs": "n", "about": []}
+        body = T.render_body("page", ident, host, meta, cases, {s: 1 for s in cases}, copy)
+        self.assertEqual(re.findall(r'<li><a href="#(fl-[^"]+)"', body), ["fl-ph", "fl-36", "fl-26", "fl-18", "fl-12", "fl-08", "fl-07", "fl-l"])
+        end = re.search(r'<p class="tv-end">(.*?)</p>', body).group(1)
+        self.assertEqual(re.findall(r'href="/work/([^/]+)/"', end), [i + "-s" for _, i in self.BOARDS5])
 
 
 if __name__ == "__main__":

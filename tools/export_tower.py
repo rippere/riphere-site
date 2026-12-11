@@ -69,7 +69,7 @@ from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tower_strip import JS_SCRIPT_TYPES, script_kind, strip_css, strip_html, strip_js  # noqa: E402
-from text_version import TEXT_PATH, build_text  # noqa: E402
+from text_version import TEXT_PATH, build_text, parse_ids  # noqa: E402
 
 DEFAULT_SRC = Path("/mnt/external/vault-content/drafts/portfolio-v3/billboard-poc")
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -100,7 +100,7 @@ ALLOW_TREES: list[tuple[str, str, bool]] = [
 # Case files: work/<slug>/case.html in the source -> work/<slug>/index.html in the export, built from
 # work/_template.html. Slugs = the boards' slugs (billboard3d.html PROJECTS). A slug without case.html exports nothing.
 CASE_SLUGS = {"floor-tool": ("36", "Floor tool"), "novacrm": ("26", "NovaCRM"),
-              "prepost": ("18", "PrePost"), "riphere-llc": ("08", "Riphere LLC")}
+              "prepost": ("18", "PrePost"), "foreman": ("12", "Foreman"), "riphere-llc": ("08", "Riphere LLC")}
 WPM = 238  # silent reading, non-fiction (Brysbaert 2019)
 SITE_URL = "https://www.riphere.com"
 # What the output may contain, as path patterns (the allowlist seen from site/).
@@ -112,6 +112,8 @@ REQUIRED_OUTPUT = ["index.html", "identity.css", "identity.js", "scene3d.js", "a
                    "404.html", "favicon.svg", "robots.txt", "sitemap.xml", "llms.txt", TEXT_PATH,
                    "assets/ben-headshot.jpg", "assets/ben-headshot-phone.jpg", "assets/resume.pdf", "assets/og.jpg",
                    "demos/floortool.js", "demos/novacrm.js", "demos/prepost.js", "demos/riphere.js"]
+# Plus demos/<id>.js for every board in the source's identity.js IDS (board_demos), so a floor branch that adds a
+# board (FL 12 foreman) requires its demo, and the default source without it still exports.
 
 # Belt and braces: these never ship, whatever the allowlist says.
 # Matched case-insensitively against each path component.
@@ -217,6 +219,15 @@ def allowed_output(rel: str) -> bool:
         elif rel == pat:
             return True
     return False
+
+
+def board_demos(src: Path) -> list[str]:
+    """demos/<id>.js for each id in the source's identity.js IDS ([] if unreadable: the text version then fails closed)."""
+    try:
+        ids = parse_ids((src / "identity.js").read_text("utf-8")) or []
+    except (OSError, UnicodeDecodeError):
+        return []
+    return [f"demos/{i}.js" for i in ids if re.fullmatch(r"[a-z0-9-]+", i)]
 
 
 def optional_present(src: Path) -> list[str]:
@@ -580,7 +591,7 @@ def main() -> int:
             except (OSError, ValueError, UnicodeDecodeError) as e:
                 fails.append(f"meta: {e}")
         print(f"  doors: {json.dumps(cases, sort_keys=True) if cases else 'none (no work/<slug>/case.html yet; every door hidden)'}")
-        rows, more = check(staging, optional_present(src))
+        rows, more = check(staging, optional_present(src) + board_demos(src))
         fails += more + node_check(staging)
 
         print(f"\nmanifest ({len(rows)} files)")
