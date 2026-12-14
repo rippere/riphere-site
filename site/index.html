@@ -243,7 +243,7 @@ header#tb { padding-left: 10px; }
 <nav id="lift" aria-label="Floors"></nav>
 <div id="hint">SCROLL</div>
 
-<script>window.CASES = {"floor-tool": 5, "foreman": 5, "novacrm": 3, "prepost": 5, "riphere-llc": 5};</script> 
+<script>window.CASES = {"floor-tool": 5, "foreman": 4, "novacrm": 3, "prepost": 5, "riphere-llc": 5};</script> 
 <script src="identity.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -1482,14 +1482,13 @@ else offMain().then(() => go(onMain()));
   <li><strong>Approve or send back.</strong> Approve takes two taps, and the first tap arms it for three seconds. The server refuses an approval that doesn't carry an explicit confirm. Sending a goal back needs a typed reason. Every write is logged twice, once when I try it and once with the outcome.</li>
   <li><strong>Releases.</strong> The Releases and Bypasses tabs only show what Factory has done. The phone's browser never talks to Factory. Foreman makes every call itself, on the machine.</li>
 </ul>
-<p>Factory is the half that builds. Once I approve a goal, a coding agent works on it in a sandbox, with an empty home folder and no network beyond an allowlist, until the proving command passes. Then it opens a pull request. Fixed rules in code decide whether that pull request merges: CI, diff size, which files it touches and the risk tier. No language model grants or vetoes a merge. Merges land on an integration branch, never the main one. A high-risk release always needs me, and releasing low-risk changes on their own is switched off.</p>
+<p>Factory is the half that builds. Once I approve a goal, a coding agent works on it in a sandbox, with an empty home folder and no network beyond an allowlist, until the proving command passes. Then it opens a pull request. Fixed rules in code decide whether that pull request merges: CI, diff size, which files it touches and the lane's track record. No language model grants or vetoes a merge. Merges land on an integration branch, never the main one. A high-risk release always needs me, and releasing low-risk changes on their own is switched off.</p>
 <h3 class="tv-lbl">Receipt</h3>
 <ul>
   <li><strong>Foreman has no command that merges or releases code.</strong> <span class="tag">from the code</span> It reaches Factory only through the seven calls above, and its tests check that exact list. This covers Foreman's own routes and calls. Its terminal runs whatever I type in a shell on the machine, the same as sitting at the keyboard.</li>
   <li><strong>Tests pass.</strong> Foreman's 980 tests and Factory's 926 ran on December 11, 2026, with no failures and none skipped.</li>
-  <li><strong>CI on both.</strong> Both repos run their tests on GitHub Actions, and Factory's CI installs and runs the real sandbox.</li>
 </ul>
-<p class="tv-more"><a href="/work/foreman/">Read the Foreman case file</a> <span>5 min</span></p>
+<p class="tv-more"><a href="/work/foreman/">Read the Foreman case file</a> <span>4 min</span></p>
 </section>
 <section id="fl-08" aria-labelledby="fl-08-h">
 <p class="tv-k">FL 08 · the company</p>
