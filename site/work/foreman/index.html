@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foreman + Factory: goals I approve from my phone · Ben Rippere</title>
+<meta name="description" content="Foreman puts my coding-agent sessions and Factory&#x27;s drafted goals on my phone. A drafted goal runs only after I approve it, and Foreman has no command that merges or releases code.">
+<link rel="canonical" href="https://www.riphere.com/work/foreman/">
+<meta name="theme-color" content="#05060a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="riphere.com">
+<meta property="og:url" content="https://www.riphere.com/work/foreman/">
+<meta property="og:title" content="Foreman + Factory: goals I approve from my phone">
+<meta property="og:description" content="Foreman puts my coding-agent sessions and Factory&#x27;s drafted goals on my phone. A drafted goal runs only after I approve it, and Foreman has no command that merges or releases code.">
+<meta property="og:image" content="https://www.riphere.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "riphere.com", "item": "https://www.riphere.com/"}, {"@type": "ListItem", "position": 2, "name": "Foreman + Factory: goals I approve from my phone", "item": "https://www.riphere.com/work/foreman/"}]}</script>
+<style>
+:root { color-scheme: dark; --ink: #e9e6df; --ink-2: #8d8f96; --line: #2a2d35; --signal: #ff4b3a; }
+html, body { margin: 0; background: #0b0c10; color: var(--ink); }
+body { font: 400 18px/1.6 "Archivo", "Helvetica Neue", Arial, sans-serif; }
+.cf { max-width: 42rem; margin: 0 auto; padding: 32px 16px 72px; box-sizing: border-box; }
+.cf-nav { display: flex; justify-content: space-between; gap: 1em; font: 700 13px/1.3 "Archivo", sans-serif; font-stretch: 115%; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 40px; }
+.cf-nav span { color: var(--ink-2); }
+.cf h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.08; font-stretch: 112%; margin: 0 0 .35em; }
+.cf h2 { font-size: 22px; line-height: 1.3; margin: 1.8em 0 .5em; }
+.cf p, .cf ul, .cf ol { margin: 0 0 1em; }
+.cf .dek { font-size: 21px; line-height: 1.45; color: #c9c6bf; }
+.cf .call { margin: 0 0 1em; font: 800 24px/1.15 "Archivo", sans-serif; font-stretch: 75%; }
+.cf .call .ck { display: block; margin-bottom: .35em; font: 700 13px/1.3 "Archivo", sans-serif; font-stretch: 115%; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.cf .lbl { display: table; margin: 2.6em 0 0; border: 1.5px solid var(--ink); padding: .4em .6em .34em; font: 700 13px/1 "Archivo", sans-serif; font-stretch: 115%; letter-spacing: .01em; text-transform: uppercase; }
+.cf .lbl + h2 { margin-top: .55em; }
+.cf .tag { display: inline-block; margin-left: .35em; border: 1px solid #5b5e66; padding: 0 .4em; font: 400 14px/1.5 ui-monospace, "SFMono-Regular", Menlo, monospace; color: var(--ink-2); vertical-align: .08em; }
+.cf .min { color: var(--ink-2); font-size: 14px; border-bottom: 1px solid var(--line); padding-bottom: 1.2em; margin-bottom: 1.6em; }
+.cf a { color: var(--ink); text-underline-offset: 3px; }
+.cf a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.cf img { max-width: 100%; height: auto; }
+.cf-end { border-top: 1px solid var(--line); margin-top: 3em; padding-top: 1.2em; font-size: 15px; color: var(--ink-2); }
+</style>
+<main class="cf">
+  <nav class="cf-nav" aria-label="Back"><a href="/?case=foreman">← FL 12 · Foreman</a><span>riphere.com</span></nav>
+  <article>
+
+<h1>Foreman + Factory: goals I approve from my phone</h1>
+<p class="call"><span class="ck">The call</span> I read the goal on my phone and approve it or send it back.</p>
+<p class="dek">Foreman puts my coding-agent sessions and Factory's drafted goals on my phone. A drafted goal runs only after I approve it, and Foreman has no command that merges or releases code.</p>
+    <p class="min">5 min read</p>
+
+
+<h2>Why I built it</h2>
+<p>Foreman started as a way to see everything running on my machines: every shell, job and agent session, each one a run I can watch and step into. Then it took on a second job. A phone is good for seeing work and for stopping it. It's a bad place to judge a code change. So the work is split across two tools. Foreman is the window, where I say what I want and watch it happen. Factory builds the code, and fixed rules in Factory's own code decide whether a change merges.</p>
+
+<p class="lbl">THE PROBLEM</p>
+<h2>Who it's for</h2>
+<p>Someone running coding agents. An agent works through its turn and stops, and the next move is yours. Foreman shows that state as waiting. If you're away from the desk, the finished work sits there until you get back to it.</p>
+<p>Goals have the same gap. Factory checks for approved goals every 15 minutes. A draft nobody has approved gets skipped every time.</p>
+
+<p class="lbl">MY WORK</p>
+<h2>What it does</h2>
+<p>Foreman is a daemon, one per machine, that I reach from my phone over my private Tailscale network. It installs on the phone's home screen like an app.</p>
+<ul>
+  <li><strong>Who gets in.</strong> It listens only on the machine's Tailscale address and refuses to start on a wildcard or loopback address. Tailscale identifies each caller, so there are no passwords, tokens or sessions to steal. An unknown caller is turned away.</li>
+  <li><strong>Runs.</strong> I can attach to a terminal from the phone, with a row of extra keys the phone keyboard lacks. Agent sessions ask before they run a tool, and I answer from the phone. When an approval is waiting, I get a push notification, and tapping it opens that run.</li>
+  <li><strong>Goals.</strong> The Factory panel has four tabs (Goals, Agents, Releases and Bypasses). I write a goal in one line, plus an optional one-line reason that goes into the pull request. Factory drafts the goal and a command that proves it's done, and reads it back to me in plain language. Drafts that need me sit under "Waiting for you".</li>
+  <li><strong>Approve or send back.</strong> Approve takes two taps, and the first tap arms it for three seconds. The server refuses an approval that doesn't carry an explicit confirm. Sending a goal back needs a typed reason. Every write is logged twice, once when I try it and once with the outcome.</li>
+  <li><strong>Releases.</strong> The Releases and Bypasses tabs only show what Factory has done. The phone's browser never talks to Factory. Foreman makes every call itself, on the machine.</li>
+</ul>
+<p>Factory is the half that builds. Once I approve a goal, a coding agent works on it in a sandbox, with an empty home folder and no network beyond an allowlist, until the proving command passes. Then it opens a pull request. Fixed rules in code decide whether that pull request merges: CI, diff size, which files it touches and the risk tier. No language model grants or vetoes a merge. Merges land on an integration branch, never the main one. A high-risk release always needs me, and releasing low-risk changes on their own is switched off.</p>
+
+<h2>How I got here</h2>
+<p>The first design question was how much the phone should be able to do. I kept it small.</p>
+<ul>
+  <li><strong>Seven fixed calls.</strong> Foreman reaches Factory through exactly seven command shapes: list goals, draft a goal, draft with a reason, approve, approve when the failing check is unclear, reject, and list bypasses. One function builds all seven, no shell sits in between, and tests pin the list, so a request for anything else is refused.</li>
+  <li><strong>Red before green.</strong> Before any work starts, Factory runs the drafted check, and it has to fail, with real evidence such as a failed assertion. A check that already passes proves nothing. When the failure is unclear, I can read the output and approve anyway, and Factory records that I did.</li>
+  <li><strong>The drafter only proposes.</strong> The model that drafts a goal reads one pinned copy of the code, read-only, with search tools and a spending cap. It can raise a goal's risk tier and can't lower it. Approval is the only way a draft runs.</li>
+  <li><strong>No ship button.</strong> Foreman has no route that promotes, merges or releases. Shipping from the phone waits until I have evidence that I use the panel.</li>
+  <li><strong>Long jobs run detached.</strong> A draft or an approval can take minutes. Both run apart from the request, so a phone that drops its connection doesn't kill them.</li>
+</ul>
+<p>The rules my agents run under, and the summer they came out of, are on <a href="/work/riphere-llc/#how-i-build">FL 08</a>.</p>
+
+<p class="lbl">RECEIPT</p>
+<h2>Results</h2>
+<ul>
+  <li><strong>Foreman has no command that merges or releases code.</strong> <span class="tag">from the code</span> It reaches Factory only through the seven calls above, and its tests check that exact list. This covers Foreman's own routes and calls. Its terminal runs whatever I type in a shell on the machine, the same as sitting at the keyboard.</li>
+  <li><strong>Tests pass.</strong> Foreman's 980 tests and Factory's 926 ran on December 11, 2026, with no failures and none skipped.</li>
+  <li><strong>CI on both.</strong> Both repos run their tests on GitHub Actions, and Factory's CI installs and runs the real sandbox.</li>
+</ul>
+
+
+<h2>What's next</h2>
+<ul>
+  <li>The last round of phone work on agent sessions is in review.</li>
+  <li>Promoting a release from the phone isn't built.</li>
+  <li>Each machine runs its own Foreman. One phone view across several machines isn't built.</li>
+  <li>The code isn't public yet.</li>
+</ul>
+
+<h2>Get in touch</h2>
+<p>To see it run, write to me at <a href="mailto:ben@riphere.com?subject=Project%20%C2%B7%20from%20the%20FL%2012%20case%20file">ben@riphere.com</a>.</p>
+
+  </article>
+  <p class="cf-end"><a href="/?case=foreman">Back to FL 12</a> · <a href="mailto:ben@riphere.com">ben@riphere.com</a></p>
+</main>

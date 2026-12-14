@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const IDS = ['floortool', 'novacrm', 'prepost', 'riphere'];
+  const IDS = ['floortool', 'novacrm', 'prepost', 'foreman', 'riphere'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MAIL = 'ben@riphere.com';
   const mailto = subject => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}`;
@@ -10,6 +10,7 @@
     floortool: 'On the other end: the CAD team. Each rough count landed on them on top of the drawing work only they can do.',
     novacrm: 'The inbox, the Slack threads and the deal notes all live in different places, and none of them tap you on the shoulder.',
     prepost: 'The note back to the creator is \u201cit feels slow,\u201d which the creator can\'t act on.',
+    foreman: 'Factory checks for approved goals every 15 minutes. A draft nobody has approved gets skipped every time.',
     riphere: 'In California workers\' comp, the average medical-legal evaluation that billed for extra record review covered about 1,100 pages. (CHSWC 2025)',
   };
 
@@ -18,7 +19,8 @@
     { code: '36', label: 'Floor tool', tag: 'employer', kind: 'case', href: '?case=floor-tool', final: '/work/floor-tool', board: 0 },
     { code: '26', label: 'NovaCRM', tag: 'own build', kind: 'case', href: '?case=novacrm', final: '/work/novacrm', board: 1 },
     { code: '18', label: 'PrePost', tag: 'own research', kind: 'case', href: '?case=prepost', final: '/work/prepost', board: 2 },
-    { code: '08', label: 'Riphere LLC', tag: 'the company', kind: 'case', href: '?case=riphere-llc', final: '/work/riphere-llc', board: 3 },
+    { code: '12', label: 'Foreman', tag: 'own build', kind: 'case', href: '?case=foreman', final: '/work/foreman', board: 3 },
+    { code: '08', label: 'Riphere LLC', tag: 'the company', kind: 'case', href: '?case=riphere-llc', final: '/work/riphere-llc', board: 4 },
     { code: '07', label: 'Consulting', tag: 'Riphere LLC', kind: 'consulting', href: '?page=consulting', final: '/consulting' },
     { code: 'M', label: 'Résumé', tag: 'PDF', kind: 'resume', href: 'assets/resume.pdf', final: 'assets/resume.pdf', ext: true },
     { code: 'L', label: 'Contact', kind: 'contact', href: '?floor=L', final: '/#contact' },
@@ -63,6 +65,10 @@
       + '<path d="M212 70a18 18 0 0 1 4-35 24 24 0 0 1 44 4 16 16 0 0 1 2 31z"/><path d="M237 92V56M227 66l10-10 10 10M214 92l46-56" stroke-width="2.4"/>'
       + '<g class="i2" transform="rotate(-11 150 128)"><rect class="ko" x="66" y="102" width="196" height="52" rx="3"/><rect x="70" y="106" width="188" height="44" rx="2" stroke-width="1.4"/>'
       + tx(164, 137, 23, 'DO NOT UPLOAD', ' text-anchor="middle" class="big"') + '</g>',
+    foreman: '<path d="M8 168h214"/><rect x="26" y="58" width="156" height="98" rx="5"/><path d="M14 168l12-12h156l12 12"/>'
+      + '<g class="bar"><path d="M42 78h72M42 92h100M42 106h58"/></g>' + tx(42, 138, 20, 'DRAFT READY', ' class="b"') + '<path d="M284 118v50M240 140h44M246 140v28"/>'
+      + '<g class="i2"><circle cx="236" cy="46" r="24"/><path d="M236 46V28M236 46l11 6" stroke-width="3"/><path class="dash" d="M236 12a34 34 0 1 1-24 10"/><path d="M203 24L212 22L210 31"/>'
+      + tx(236, 104, 22, '1 HOUR', ' text-anchor="middle" class="big"') + '</g>',
   };
   function flyerHTML(b) {
     const m = M(b), line = m && m.flyer, q = s => esc(s).replace(/\n/g, ' <br class="fy-br">');
@@ -196,7 +202,7 @@
     if (!top || !R) return;
     const pan = top.querySelector('.panel'); topEl = top;
     if (pan) { pan.insertAdjacentHTML('beforeend', founderHTML()); top.classList.add('fb-on'); fitTop(); }
-    const world = top.parentNode, BB = window.BB, b = BB && BB.boards[3]; if (!world) return;
+    const world = top.parentNode, BB = window.BB, b = BB && (BB.boards.find(x => x.id === 'riphere') || BB.boards[BB.boards.length - 1]); if (!world) return;
     if (!phEl && (phEl = document.getElementById('ph-plate'))) {
       phEl.querySelector('.ph-x').addEventListener('click', () => phOpen(false)); if (deepCode() === 'PH') setTimeout(() => phOpen(true, false));
     }

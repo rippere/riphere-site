@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="I design around how decisions actually get made, by people and by models. Work of Ben Rippere: Floor tool, NovaCRM, PrePost and Riphere LLC.">
+<meta name="description" content="I design around how decisions actually get made, by people and by models. Work of Ben Rippere: Floor tool, NovaCRM, PrePost, Foreman and Riphere LLC.">
 <link rel="canonical" href="https://www.riphere.com/">
 <meta name="theme-color" content="#05060a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="riphere.com">
 <meta property="og:url" content="https://www.riphere.com/">
 <meta property="og:title" content="Ben Rippere, AI Solutions Developer">
-<meta property="og:description" content="I design around how decisions actually get made, by people and by models. Work of Ben Rippere: Floor tool, NovaCRM, PrePost and Riphere LLC.">
+<meta property="og:description" content="I design around how decisions actually get made, by people and by models. Work of Ben Rippere: Floor tool, NovaCRM, PrePost, Foreman and Riphere LLC.">
 <meta property="og:image" content="https://www.riphere.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The riphere.com tower at night: Ben Rippere's founder billboard, I design around how decisions actually get made, by people and by models.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ben Rippere, AI Solutions Developer">
-<meta name="twitter:description" content="I design around how decisions actually get made, by people and by models. Work of Ben Rippere: Floor tool, NovaCRM, PrePost and Riphere LLC.">
+<meta name="twitter:description" content="I design around how decisions actually get made, by people and by models. Work of Ben Rippere: Floor tool, NovaCRM, PrePost, Foreman and Riphere LLC.">
 <meta name="twitter:image" content="https://www.riphere.com/assets/og.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.riphere.com/#person", "name": "Ben Rippere", "url": "https://www.riphere.com/", "jobTitle": "AI Solutions Developer", "email": "ben@riphere.com", "image": "https://www.riphere.com/assets/ben-headshot.jpg", "sameAs": ["https://github.com/rippere", "https://www.linkedin.com/in/benjamin-rippere/", "https://x.com/rrippere"]}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='%23e9e6df' stroke='%2305060a' stroke-width='1.5' stroke-linejoin='round'><path d='M3 4H10.2L20.7 28H3Z'/><path d='M13.2 6H29.5V30H23.7Z'/></g></svg>"> 
@@ -243,7 +243,7 @@ header#tb { padding-left: 10px; }
 <nav id="lift" aria-label="Floors"></nav>
 <div id="hint">SCROLL</div>
 
-<script>window.CASES = {"floor-tool": 5, "novacrm": 3, "prepost": 5, "riphere-llc": 5};</script> 
+<script>window.CASES = {"floor-tool": 5, "foreman": 5, "novacrm": 3, "prepost": 5, "riphere-llc": 5};</script> 
 <script src="identity.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -267,10 +267,11 @@ const TOP_MSGS = {
 };
 const CONTACT = { name: 'BEN RIPPERE', mail: 'BEN@RIPHERE.COM', href: 'mailto:ben@riphere.com' };
 const PROJECTS = [
-  { id: 'floortool', slug: 'floor-tool', code: '36', name: 'Floor tool', art: { kind: 'case', prov: 'Floor tool \u00b7 operator floor-planning tool' } },
-  { id: 'novacrm', slug: 'novacrm', code: '26', name: 'NovaCRM', art: { kind: 'case', prov: 'NovaCRM \u00b7 own project' } },
-  { id: 'prepost', slug: 'prepost', code: '18', name: 'PrePost', art: { kind: 'case', prov: 'PrePost \u00b7 research' } },
-  { id: 'riphere', slug: 'riphere-llc', code: '08', name: 'Riphere LLC', art: { kind: 'case', prov: 'Riphere LLC \u00b7 formed Oct 2026' } },
+  { id: 'floortool', slug: 'floor-tool', code: '36', seed: 0, name: 'Floor tool', art: { kind: 'case', prov: 'Floor tool \u00b7 operator floor-planning tool' } },
+  { id: 'novacrm', slug: 'novacrm', code: '26', seed: 1, name: 'NovaCRM', art: { kind: 'case', prov: 'NovaCRM \u00b7 own project' } },
+  { id: 'prepost', slug: 'prepost', code: '18', seed: 2, name: 'PrePost', art: { kind: 'case', prov: 'PrePost \u00b7 research' } },
+  { id: 'foreman', slug: 'foreman', code: '12', seed: 4, name: 'Foreman', art: { kind: 'case', prov: 'Foreman \u00b7 own build' } },
+  { id: 'riphere', slug: 'riphere-llc', code: '08', seed: 3, name: 'Riphere LLC', art: { kind: 'case', prov: 'Riphere LLC \u00b7 formed Oct 2026' } },
 ];
 const boards = PROJECTS.map((p, i) => ({ ...p, i, x: 0, y: 0, w: 0, h: 0, el: null, anims: [], torn: false, dur: 0 }));
 const TOP = { x: 0, y: 0, w: 0, h: 0, el: null, cv: null, ctx: null, lit: 1, dimCv: null, litCv: null };
@@ -397,12 +398,12 @@ function layout() {
   TOP.w = phone ? Math.min(780, facadeW - 32) : Math.min(1060, Math.round(facadeW * .86)); TOP.h = Math.round(phone ? TOP.w * .74 : TOP.w / 2.3); TOP.x = Math.round((facadeW - TOP.w) / 2); TOP.y = Math.round(phone ? Math.max(VH * .12, 132) : VH * .14);
   const base = phone ? W - 16 : facadeW - 24, capH = VH * .72, gut = phone ? 8 : 12;
   const ph = w => (w - 16) * 9 / 16 + 330;
-  const dims = phone ? [[base, ph(base)], [base, ph(base)], [base, ph(base) + 120], [base, ph(base) + 96]]
-    : [[base, base / 2.16], [base * .95, base * .95 / 2.1], [base, Math.min(VH * .84, base / 1.72)], [base, Math.min(VH * .66, base / 2.02)]];
-  const gaps = [1, .85, 1.1], stag = phone ? [0, 0, 0, 0] : [-.7, 1, -.45, 0];
+  const dims = phone ? [[base, ph(base)], [base, ph(base)], [base, ph(base) + 120], [base, ph(base)], [base, ph(base) + 96]]
+    : [[base, base / 2.16], [base * .95, base * .95 / 2.1], [base, Math.min(VH * .84, base / 1.72)], [base, base / 2.1], [base, Math.min(VH * .66, base / 2.02)]];
+  const gaps = [1, .85, 1.1, 1.1], stag = phone ? [0, 0, 0, 0, 0] : [-.7, 1, -.45, .6, 0];
   let by = Math.max(TOP.y + TOP.h + (phone ? 84 : 110), VH * (phone ? .6 : .78));
-  boards.forEach((b, i) => { let [w, h] = dims[i % 4]; const cap = i % 4 === 2 || phone && i % 4 === 3 ? VH * (phone ? .9 : .86) : capH; if (h > cap) { w *= cap / h; h = cap; } b.w = Math.round(w); b.h = Math.round(h);
-    b.x = Math.round(clampN((facadeW - b.w) / 2 + stag[i % 4] * facadeW * .1, gut, Math.max(gut, facadeW - b.w - gut))); b.y = Math.round(by); by += b.h + VH * (gaps[i] || 0); });
+  boards.forEach((b, i) => { let [w, h] = dims[i]; const cap = b.id === 'prepost' || phone && b.id === 'riphere' ? VH * (phone ? .9 : .86) : capH; if (h > cap) { w *= cap / h; h = cap; } b.w = Math.round(w); b.h = Math.round(h);
+    b.x = Math.round(clampN((facadeW - b.w) / 2 + stag[i] * facadeW * .1, gut, Math.max(gut, facadeW - b.w - gut))); b.y = Math.round(by); by += b.h + VH * (gaps[i] || 0); });
   const lastB = boards[boards.length - 1];
   FINAL_Y = Math.round(lastB.y + lastB.h + VH * .22);
   const F0 = FINAL_Y + Math.round(VH * (phone ? .1 : .14)), P = phone ? { s: [.1, .24], c: [.3, .355], g: .78 } : { s: [.075, .27], c: [.335, .425], g: .8 };
@@ -457,8 +458,8 @@ function liftGo(k) {
 }
 const goLink = (a, k) => a.addEventListener('click', e => { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); liftGo(k); });
 function buildLift() {
-  const max = Math.max(0, WH - VH), tgt = b => clampN(b.y + b.h / 2 - VH * .48, 0, max), b3 = boards[3];
-  FLOORS = IDL.FLOORS.map(F => ({ ...F, y: F.inert || F.ext ? null : F.board != null && boards[F.board] ? tgt(boards[F.board]) : F.code === 'PH' ? 0 : F.code === '07' && b3 ? clampN(Math.round((b3.y + b3.h + BASE.F0) / 2 - VH * .5), 0, max) : max }));
+  const max = Math.max(0, WH - VH), tgt = b => clampN(b.y + b.h / 2 - VH * .48, 0, max), bL = boards.find(x => x.id === 'riphere') || boards[boards.length - 1];
+  FLOORS = IDL.FLOORS.map(F => ({ ...F, y: F.inert || F.ext ? null : F.board != null && boards[F.board] ? tgt(boards[F.board]) : F.code === 'PH' ? 0 : F.code === '07' && bL ? clampN(Math.round((bL.y + bL.h + BASE.F0) / 2 - VH * .5), 0, max) : max }));
   const nav = $('#lift'); if (!nav) return;
   nav.innerHTML = `<button type="button" class="ind" aria-expanded="false" aria-label="Current floor; show floors"><span class="fl">${esc(LIFT.fl || 'PH')}</span><small>▼</small></button><ol>`
     + FLOORS.map((F, k) => `<li>${IDL.rowOpen(F, k)}<span class="lb">${IDL.rowLabel(F)}</span><span class="bt">${esc(F.code)}</span></a></li>`).join('') + '</ol>';
@@ -500,7 +501,7 @@ function buildShaft() {
   S.nm = '';
   const phone = innerWidth < 700;
   if (!phone && ol) {
-    S.H = Math.max(220, Math.min(620, innerHeight - 395));
+    S.H = Math.max(220, 30 * (FLOORS.length - 1), Math.min(620, innerHeight - 395));
     const { pos, map } = shaftPos(S.H, 30); S.map = map;
     ol.style.setProperty('--sh', S.H + 'px');
     [...ol.children].forEach((li, k) => li.style.setProperty('--y', pos[k].toFixed(1) + 'px'));
@@ -526,13 +527,14 @@ function shaftTick() {
 function placeFelt() {
   const phone = W < 700, lt = BASE.canopyBot, gh = BASE.groundY - lt;
   const w = phone ? Math.round(Math.min(320, W * .8)) : Math.round(clampN(facadeW * .36, 300, 380)), h = Math.round(gh * (phone ? .64 : .66));
-  const rows = FLOORS.length + 2, fs = Math.max(16, Math.round(Math.floor((h - 8) / (rows + .5)) * .64)), fr = Math.max(Math.round(fs * 1.5), Math.floor((h - 8) / (rows + .5)));
+  const rows = FLOORS.length + 2, fs = Math.max(16, Math.round(Math.floor((h - 8) / (rows + .5)) * .64)), fr0 = Math.max(Math.round(fs * 1.5), Math.floor((h - 8) / (rows + .5)));
+  const fr = Math.max(Math.round(fs * 1.25), Math.min(fr0, Math.floor((gh - 16) / (rows + 1))));
   const top = Math.round(lt + Math.max(8, Math.min(gh * .18, gh - (rows + 1) * fr - 14)));
   const el = document.createElement('div'); el.className = 'felt'; el.setAttribute('role', 'navigation'); el.setAttribute('aria-label', 'Lobby directory');
   el.style.cssText = `left:${Math.round(phone ? (W - w) / 2 : facadeW * .09)}px;top:${top}px;width:${w}px;--fr:${fr}px;--fs:${fs}px`;
-  const r = rng(4242);
-  el.innerHTML = IDL.feltHead + FLOORS.map((F, k) =>
-    `${IDL.rowOpen(F, k, `--r:${((r() - .5) * 1.2).toFixed(2)}deg;--o:${((r() - .5) * 1.6).toFixed(1)}px`)}<span>${IDL.rowLabel(F)}</span><span class="ld"></span><span>${esc(F.code)}</span></a>`).join('');
+  const r0 = rng(4242), r12 = rng(1212), rr = F => F.code === '12' ? r12 : r0;
+  el.innerHTML = IDL.feltHead + FLOORS.map((F, k) => {
+    const r = rr(F); return `${IDL.rowOpen(F, k, `--r:${((r() - .5) * 1.2).toFixed(2)}deg;--o:${((r() - .5) * 1.6).toFixed(1)}px`)}<span>${IDL.rowLabel(F)}</span><span class="ld"></span><span>${esc(F.code)}</span></a>`; }).join('');
   el.querySelectorAll('a[href]:not([data-ext])').forEach(a => goLink(a, +a.dataset.k));
   world.appendChild(el);
 }
@@ -789,7 +791,7 @@ function fiberSVG(b, pts, sgn, seed, masked) {
   return `<svg class="fiber" width="${b.w}" height="${b.h}" viewBox="0 0 ${b.w} ${b.h}" aria-hidden="true">${mask}<g${masked ? ` mask="url(#${id})"` : ''}><path d="${D(sh)}" fill="none" stroke="#0008" stroke-width="1"/><path d="${rib}" fill="${FIBER}" fill-opacity=".9"/><path d="${D(hl)}" fill="none" stroke="#fffaf0" stroke-width="1"/></g></svg>`;
 }
 function addFiber(b, host, P, sgn) {
-  host.insertAdjacentHTML('beforeend', fiberSVG(b, P.fiber.pts, sgn, b.i * 31 + 7, !!P.fiber.frames));
+  host.insertAdjacentHTML('beforeend', fiberSVG(b, P.fiber.pts, sgn, b.seed * 31 + 7, !!P.fiber.frames));
   const svg = host.lastElementChild;
   if (P.fiber.frames) kfa(b, svg.querySelector('.fm'), P.fiber.frames.map(([t, v, e]) => [t, { strokeDashoffset: String(v) }, e]));
 }
@@ -851,7 +853,7 @@ function shakeHosts(b, H, [t0, d, amp, deg]) {
   kfa(b, H.p, fr); kfa(b, H.r, fr);
 }
 function flecks(b, r, H, v, fallY) {
-  const fc = FACE_COLS[b.i % FACE_COLS.length], P = v.path, T = v.relT, spread = v.flT || 120, [vxs, vy0, vy1] = v.speed, dt = 1 / 60;
+  const fc = FACE_COLS[b.seed % FACE_COLS.length], P = v.path, T = v.relT, spread = v.flT || 120, [vxs, vy0, vy1] = v.speed, dt = 1 / 60;
   const gauss = () => Math.sqrt(-2 * Math.log(1 - r() * .999)) * Math.cos(6.2832 * r());
   const at = () => { const f = r() * (P.length - 1), j = Math.min(P.length - 2, Math.floor(f)), u = f - j; return [(P[j][0] + (P[j + 1][0] - P[j][0]) * u) * b.w / 100, (P[j][1] + (P[j + 1][1] - P[j][1]) * u) * b.h / 100]; };
   const back = v.dark ? '#0b0b0d' : PAPER_BACK;
@@ -926,7 +928,7 @@ function mkTab(b, tab) {
 function rigBoard(b) {
   b.anims.forEach(a => a.cancel()); b.anims = [];
   Object.assign(b, { torn: false, phase: 'idle', done: false, dwell: 0, t: 0, v: 0, lastT: 0, evt: false, frozen: false, drag: null, peak: 0, hs: 0 });
-  b.tabbed = state.tear === 'seq' && b.i === 3;
+  b.tabbed = state.tear === 'seq' && b.id === 'riphere';
   b.el.classList.remove('tearing', 'torn', 'open'); b.el.style.zIndex = '';
   if (state.boards === 'led') { const set = u => { if (u) b.el.style.setProperty('--led', `url("${u}")`); }; set(ledImage(IDL.ledLines(b), set)); }
   const panel = b.el.querySelector('.panel'); panel.querySelectorAll('.rig').forEach(n => n.remove());
@@ -934,7 +936,7 @@ function rigBoard(b) {
   const mk = (cls, before) => { const d = document.createElement('div'); d.className = cls + ' rig'; before ? panel.insertBefore(d, before) : panel.appendChild(d); return d; };
   const H = { p: host, tubes: mk('tubes', host), r: mk('residue'), d: mk('debris'), tabs: mk('tabhost') };
   H.tubes.innerHTML = '<i></i><i></i><i></i><i></i>';
-  const r = rng(1013 + b.i * 97 + (state.tear.length * 31) + (state.boards === 'led' ? 7 : 0));
+  const r = rng(1013 + b.seed * 97 + (state.tear.length * 31) + (state.boards === 'led' ? 7 : 0));
   const kind = b.kind = tearKind(b), fallY = Math.round(VH * 1.1 + b.h);
   let face = faceHTML(b); const intact = document.createElement('div'); intact.className = 'piece intact'; intact.innerHTML = face; host.appendChild(intact);
   const E = kind === 'modules' ? flatEdges() : edgesFor(b, r, intact.querySelector('.face'));
@@ -1363,7 +1365,7 @@ else offMain().then(() => go(onMain()));
 <p class="tv-q">I design around how decisions actually get made, by people and by models.</p>
 <p class="tv-tl">Decisions get stuck. I build what unsticks them. The person still decides.</p>
 <p class="tv-note">This site draws its building with JavaScript, which is off here, so every floor is below as text. <a href="/text/">Open it as its own page</a></p>
-<nav aria-label="On this page"><ul class="tv-toc"><li><a href="#fl-ph">About</a></li><li><a href="#fl-36">Floor tool</a></li><li><a href="#fl-26">NovaCRM</a></li><li><a href="#fl-18">PrePost</a></li><li><a href="#fl-08">Riphere LLC</a></li><li><a href="#fl-07">Consulting</a></li><li><a href="#fl-l">Contact</a></li></ul></nav>
+<nav aria-label="On this page"><ul class="tv-toc"><li><a href="#fl-ph">About</a></li><li><a href="#fl-36">Floor tool</a></li><li><a href="#fl-26">NovaCRM</a></li><li><a href="#fl-18">PrePost</a></li><li><a href="#fl-12">Foreman</a></li><li><a href="#fl-08">Riphere LLC</a></li><li><a href="#fl-07">Consulting</a></li><li><a href="#fl-l">Contact</a></li></ul></nav>
 </header>
 <section id="fl-ph" aria-labelledby="fl-ph-h">
 <p class="tv-k">PH · B. Rippere</p>
@@ -1460,6 +1462,35 @@ else offMain().then(() => go(onMain()));
 <p>The caveats are real: a small sample shaped by YouTube search, human/AI labels that are judgements rather than disclosures, a prediction for a typical brain rather than real viewers, and no performance data yet. The human/AI gap is a group difference, not a detector; individual clips overlap a lot. Linking these scores to how ads actually perform is the next step.</p>
 <p class="tv-more"><a href="/work/prepost/">Read the PrePost case file</a> <span>5 min</span> · <a href="https://prepost-clw.pages.dev/">Join the PrePost waitlist</a> · <a href="https://github.com/rippere/tribe-social">Code</a></p>
 </section>
+<section id="fl-12" aria-labelledby="fl-12-h">
+<p class="tv-k">FL 12 · own build</p>
+<h2 id="fl-12-h">Foreman</h2>
+<p class="tv-dek">Foreman puts my coding-agent sessions and Factory&#x27;s drafted goals on my phone. A drafted goal runs only after I approve it, and Foreman has no command that merges or releases code.</p>
+<p class="tv-cred">I built it</p>
+<p class="tv-call"><span class="tv-ck">The call</span> I read the goal on my phone and approve it or send it back.</p>
+<h3 class="tv-lbl">The problem</h3>
+<p class="tv-lead">For someone running coding agents</p>
+<p>Someone running coding agents. An agent works through its turn and stops, and the next move is yours. Foreman shows that state as waiting. If you're away from the desk, the finished work sits there until you get back to it.</p>
+<p>Goals have the same gap. Factory checks for approved goals every 15 minutes. A draft nobody has approved gets skipped every time.</p>
+<h3 class="tv-lbl">My work</h3>
+<p class="tv-lead">It puts my agent sessions and Factory’s drafted goals on my phone.</p>
+<p>Foreman is a daemon, one per machine, that I reach from my phone over my private Tailscale network. It installs on the phone's home screen like an app.</p>
+<ul>
+  <li><strong>Who gets in.</strong> It listens only on the machine's Tailscale address and refuses to start on a wildcard or loopback address. Tailscale identifies each caller, so there are no passwords, tokens or sessions to steal. An unknown caller is turned away.</li>
+  <li><strong>Runs.</strong> I can attach to a terminal from the phone, with a row of extra keys the phone keyboard lacks. Agent sessions ask before they run a tool, and I answer from the phone. When an approval is waiting, I get a push notification, and tapping it opens that run.</li>
+  <li><strong>Goals.</strong> The Factory panel has four tabs (Goals, Agents, Releases and Bypasses). I write a goal in one line, plus an optional one-line reason that goes into the pull request. Factory drafts the goal and a command that proves it's done, and reads it back to me in plain language. Drafts that need me sit under "Waiting for you".</li>
+  <li><strong>Approve or send back.</strong> Approve takes two taps, and the first tap arms it for three seconds. The server refuses an approval that doesn't carry an explicit confirm. Sending a goal back needs a typed reason. Every write is logged twice, once when I try it and once with the outcome.</li>
+  <li><strong>Releases.</strong> The Releases and Bypasses tabs only show what Factory has done. The phone's browser never talks to Factory. Foreman makes every call itself, on the machine.</li>
+</ul>
+<p>Factory is the half that builds. Once I approve a goal, a coding agent works on it in a sandbox, with an empty home folder and no network beyond an allowlist, until the proving command passes. Then it opens a pull request. Fixed rules in code decide whether that pull request merges: CI, diff size, which files it touches and the risk tier. No language model grants or vetoes a merge. Merges land on an integration branch, never the main one. A high-risk release always needs me, and releasing low-risk changes on their own is switched off.</p>
+<h3 class="tv-lbl">Receipt</h3>
+<ul>
+  <li><strong>Foreman has no command that merges or releases code.</strong> <span class="tag">from the code</span> It reaches Factory only through the seven calls above, and its tests check that exact list. This covers Foreman's own routes and calls. Its terminal runs whatever I type in a shell on the machine, the same as sitting at the keyboard.</li>
+  <li><strong>Tests pass.</strong> Foreman's 980 tests and Factory's 926 ran on December 11, 2026, with no failures and none skipped.</li>
+  <li><strong>CI on both.</strong> Both repos run their tests on GitHub Actions, and Factory's CI installs and runs the real sandbox.</li>
+</ul>
+<p class="tv-more"><a href="/work/foreman/">Read the Foreman case file</a> <span>5 min</span></p>
+</section>
 <section id="fl-08" aria-labelledby="fl-08-h">
 <p class="tv-k">FL 08 · the company</p>
 <h2 id="fl-08-h">Riphere LLC</h2>
@@ -1497,6 +1528,6 @@ else offMain().then(() => go(onMain()));
 <ul><li>Hiring → <a href="/assets/resume.pdf">résumé</a> + <a href="mailto:ben@riphere.com?subject=Hiring%20%C2%B7%20from%20the%20text%20version">email</a></li><li>A project → <a href="#fl-08">Riphere LLC, FL 08</a> + <a href="mailto:ben@riphere.com?subject=A%20project%20%C2%B7%20from%20the%20text%20version">email</a></li></ul>
 <p><a href="mailto:ben@riphere.com">ben@riphere.com</a> · <a href="/assets/resume.pdf">Résumé (PDF)</a></p>
 </section>
-<p class="tv-end">riphere.com · <a href="/work/floor-tool/">Floor tool</a> · <a href="/work/novacrm/">NovaCRM</a> · <a href="/work/prepost/">PrePost</a> · <a href="/work/riphere-llc/">Riphere LLC</a></p>
+<p class="tv-end">riphere.com · <a href="/work/floor-tool/">Floor tool</a> · <a href="/work/novacrm/">NovaCRM</a> · <a href="/work/prepost/">PrePost</a> · <a href="/work/foreman/">Foreman</a> · <a href="/work/riphere-llc/">Riphere LLC</a></p>
 </main>
 </div></noscript>

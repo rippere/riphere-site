@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ben Rippere, AI Solutions Developer · Text version</title>
-<meta name="description" content="The text version of riphere.com: Ben Rippere&#x27;s four projects, Floor tool, NovaCRM, PrePost and Riphere LLC, each with the problem, the work and its verified result.">
+<meta name="description" content="The text version of riphere.com: Ben Rippere&#x27;s five projects, Floor tool, NovaCRM, PrePost, Foreman and Riphere LLC, each with the problem, the work and its receipt.">
 <link rel="canonical" href="https://www.riphere.com/text/">
 <meta name="theme-color" content="#05060a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="riphere.com">
 <meta property="og:url" content="https://www.riphere.com/text/">
 <meta property="og:title" content="Ben Rippere, AI Solutions Developer · Text version">
-<meta property="og:description" content="The text version of riphere.com: Ben Rippere&#x27;s four projects, Floor tool, NovaCRM, PrePost and Riphere LLC, each with the problem, the work and its verified result.">
+<meta property="og:description" content="The text version of riphere.com: Ben Rippere&#x27;s five projects, Floor tool, NovaCRM, PrePost, Foreman and Riphere LLC, each with the problem, the work and its receipt.">
 <meta property="og:image" content="https://www.riphere.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -64,7 +64,7 @@ html, body { margin: 0; background: #0b0c10; color: #e9e6df; }
 <p class="tv-q">I design around how decisions actually get made, by people and by models.</p>
 <p class="tv-tl">Decisions get stuck. I build what unsticks them. The person still decides.</p>
 <p class="tv-note" id="tv-note"><span id="tv-why">This is riphere.com as one page of text: every floor of the building, top to bottom.</span> <a id="tv-3d" href="/">See the 3D version</a></p>
-<nav aria-label="On this page"><ul class="tv-toc"><li><a href="#fl-ph">About</a></li><li><a href="#fl-36">Floor tool</a></li><li><a href="#fl-26">NovaCRM</a></li><li><a href="#fl-18">PrePost</a></li><li><a href="#fl-08">Riphere LLC</a></li><li><a href="#fl-07">Consulting</a></li><li><a href="#fl-l">Contact</a></li></ul></nav>
+<nav aria-label="On this page"><ul class="tv-toc"><li><a href="#fl-ph">About</a></li><li><a href="#fl-36">Floor tool</a></li><li><a href="#fl-26">NovaCRM</a></li><li><a href="#fl-18">PrePost</a></li><li><a href="#fl-12">Foreman</a></li><li><a href="#fl-08">Riphere LLC</a></li><li><a href="#fl-07">Consulting</a></li><li><a href="#fl-l">Contact</a></li></ul></nav>
 </header>
 <section id="fl-ph" aria-labelledby="fl-ph-h">
 <p class="tv-k">PH · B. Rippere</p>
@@ -161,6 +161,35 @@ html, body { margin: 0; background: #0b0c10; color: #e9e6df; }
 <p>The caveats are real: a small sample shaped by YouTube search, human/AI labels that are judgements rather than disclosures, a prediction for a typical brain rather than real viewers, and no performance data yet. The human/AI gap is a group difference, not a detector; individual clips overlap a lot. Linking these scores to how ads actually perform is the next step.</p>
 <p class="tv-more"><a href="/work/prepost/">Read the PrePost case file</a> <span>5 min</span> · <a href="https://prepost-clw.pages.dev/">Join the PrePost waitlist</a> · <a href="https://github.com/rippere/tribe-social">Code</a></p>
 </section>
+<section id="fl-12" aria-labelledby="fl-12-h">
+<p class="tv-k">FL 12 · own build</p>
+<h2 id="fl-12-h">Foreman</h2>
+<p class="tv-dek">Foreman puts my coding-agent sessions and Factory&#x27;s drafted goals on my phone. A drafted goal runs only after I approve it, and Foreman has no command that merges or releases code.</p>
+<p class="tv-cred">I built it</p>
+<p class="tv-call"><span class="tv-ck">The call</span> I read the goal on my phone and approve it or send it back.</p>
+<h3 class="tv-lbl">The problem</h3>
+<p class="tv-lead">For someone running coding agents</p>
+<p>Someone running coding agents. An agent works through its turn and stops, and the next move is yours. Foreman shows that state as waiting. If you're away from the desk, the finished work sits there until you get back to it.</p>
+<p>Goals have the same gap. Factory checks for approved goals every 15 minutes. A draft nobody has approved gets skipped every time.</p>
+<h3 class="tv-lbl">My work</h3>
+<p class="tv-lead">It puts my agent sessions and Factory’s drafted goals on my phone.</p>
+<p>Foreman is a daemon, one per machine, that I reach from my phone over my private Tailscale network. It installs on the phone's home screen like an app.</p>
+<ul>
+  <li><strong>Who gets in.</strong> It listens only on the machine's Tailscale address and refuses to start on a wildcard or loopback address. Tailscale identifies each caller, so there are no passwords, tokens or sessions to steal. An unknown caller is turned away.</li>
+  <li><strong>Runs.</strong> I can attach to a terminal from the phone, with a row of extra keys the phone keyboard lacks. Agent sessions ask before they run a tool, and I answer from the phone. When an approval is waiting, I get a push notification, and tapping it opens that run.</li>
+  <li><strong>Goals.</strong> The Factory panel has four tabs (Goals, Agents, Releases and Bypasses). I write a goal in one line, plus an optional one-line reason that goes into the pull request. Factory drafts the goal and a command that proves it's done, and reads it back to me in plain language. Drafts that need me sit under "Waiting for you".</li>
+  <li><strong>Approve or send back.</strong> Approve takes two taps, and the first tap arms it for three seconds. The server refuses an approval that doesn't carry an explicit confirm. Sending a goal back needs a typed reason. Every write is logged twice, once when I try it and once with the outcome.</li>
+  <li><strong>Releases.</strong> The Releases and Bypasses tabs only show what Factory has done. The phone's browser never talks to Factory. Foreman makes every call itself, on the machine.</li>
+</ul>
+<p>Factory is the half that builds. Once I approve a goal, a coding agent works on it in a sandbox, with an empty home folder and no network beyond an allowlist, until the proving command passes. Then it opens a pull request. Fixed rules in code decide whether that pull request merges: CI, diff size, which files it touches and the risk tier. No language model grants or vetoes a merge. Merges land on an integration branch, never the main one. A high-risk release always needs me, and releasing low-risk changes on their own is switched off.</p>
+<h3 class="tv-lbl">Receipt</h3>
+<ul>
+  <li><strong>Foreman has no command that merges or releases code.</strong> <span class="tag">from the code</span> It reaches Factory only through the seven calls above, and its tests check that exact list. This covers Foreman's own routes and calls. Its terminal runs whatever I type in a shell on the machine, the same as sitting at the keyboard.</li>
+  <li><strong>Tests pass.</strong> Foreman's 980 tests and Factory's 926 ran on December 11, 2026, with no failures and none skipped.</li>
+  <li><strong>CI on both.</strong> Both repos run their tests on GitHub Actions, and Factory's CI installs and runs the real sandbox.</li>
+</ul>
+<p class="tv-more"><a href="/work/foreman/">Read the Foreman case file</a> <span>5 min</span></p>
+</section>
 <section id="fl-08" aria-labelledby="fl-08-h">
 <p class="tv-k">FL 08 · the company</p>
 <h2 id="fl-08-h">Riphere LLC</h2>
@@ -198,7 +227,7 @@ html, body { margin: 0; background: #0b0c10; color: #e9e6df; }
 <ul><li>Hiring → <a href="/assets/resume.pdf">résumé</a> + <a href="mailto:ben@riphere.com?subject=Hiring%20%C2%B7%20from%20the%20text%20version">email</a></li><li>A project → <a href="#fl-08">Riphere LLC, FL 08</a> + <a href="mailto:ben@riphere.com?subject=A%20project%20%C2%B7%20from%20the%20text%20version">email</a></li></ul>
 <p><a href="mailto:ben@riphere.com">ben@riphere.com</a> · <a href="/assets/resume.pdf">Résumé (PDF)</a></p>
 </section>
-<p class="tv-end">riphere.com · <a href="/work/floor-tool/">Floor tool</a> · <a href="/work/novacrm/">NovaCRM</a> · <a href="/work/prepost/">PrePost</a> · <a href="/work/riphere-llc/">Riphere LLC</a></p>
+<p class="tv-end">riphere.com · <a href="/work/floor-tool/">Floor tool</a> · <a href="/work/novacrm/">NovaCRM</a> · <a href="/work/prepost/">PrePost</a> · <a href="/work/foreman/">Foreman</a> · <a href="/work/riphere-llc/">Riphere LLC</a></p>
 </main>
 <script>
 (() => { try {
