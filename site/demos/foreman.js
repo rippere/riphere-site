@@ -8,7 +8,7 @@ export const meta = {
   prov: 'I built it',
   call: 'I read the goal on my phone and approve it or send it back.',
   receipt: { text: 'Foreman has no command that merges or releases code.', status: 'from the code' },
-  exits: [],
+  exits: [{ label: 'Code', href: 'https://github.com/rippere/foreman', exit: 'github' }],
   poster: 'Left, in full ink: the release gate card for PR 57, CI green, +38 −6 within its 200-line cap, lane:goal licensed, Merge struck out of its slot and Merged into next. Right, a phone in grey: the goal Add dark mode, Test is red: ready to work, Reject, and the hand beside a pressed Approve.'
 };
 const I = '#e9e6df', I2 = '#8d8f96', L = '#2a2d35', R = '#ff4b3a', S = '#16181e';
